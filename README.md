@@ -114,38 +114,39 @@ Whenever you find recruiter posts, copy-paste the text directly into the chat an
 
 Copy any prompt below and paste it directly into chat whenever you want to run that mode:
 
-### Mode 1: Browser Sourcing Mode (LinkedIn & Naukri → `pending_manual.json`)
-*Opens Chrome, scans live LinkedIn hiring posts and Naukri job listings with recruiter/HR emails, filters for your 4-year JS/React/Node/Full-Stack profile across Pan-India (excluding Delhi/NCR), deduplicates against your tracker, saves into `pending_manual.json`, and runs a dry-run preview without sending.*
+### Mode 1: Unified Browser Sourcing + Walk-In Segregation (LinkedIn & Naukri → `pending_manual.json` + `Hyderabad_Walkins_Tracker.xlsx`)
+*Does both jobs in **one single Chrome pass** across LinkedIn and Naukri: **normal email leads** go into `pending_manual.json` (ready to email), while **Hyderabad walk-in drives (next 7 days)** are segregated out into `Hyderabad_Walkins_Tracker.xlsx` with zero emails sent to walk-ins so you can manually plan attending in person.*
 
 ```text
-Open Chrome via the browser agent and grab live job leads with direct HR/recruiter/company email IDs from both LinkedIn (hiring posts from past 24h / past week) and Naukri.
+Open Chrome via the browser agent and do one combined sourcing pass across LinkedIn (hiring posts from past 24h / past week) and Naukri (developer jobs + Hyderabad walk-in filter).
 
-Strict Filters:
+Strict Candidate Filters (Apply to Both):
 - Roles: Full-Stack Developer, Frontend Developer, Backend Developer, React.js Developer, Node.js Developer, MERN Stack Developer, TypeScript / Web / Software Engineer.
-- Experience Match: 2 to 5 years (my experience is 4 years; exclude 6+ yrs minimum, Architect, and pure Java / .NET / C# / PHP / mobile-only roles).
-- Location: Pan-India & Remote EXCEPT Delhi, New Delhi, Noida, Gurgaon/Gurugram, and NCR.
-- Deduplication: Check against Job_Applications_Tracker.xlsx, sent_history.json, and pending_auto_sourced.json so no already-contacted email is repeated, and keep 1 primary recruiter per company.
+- Experience Match: 2 to 5 years (my experience is 4 years; exclude fresher-only drives, 6+ yrs minimum, Architect, and pure Java / .NET / C# / PHP / mobile-only roles).
 
-Save all clean, unique leads (company, email, role, location, recruiterName, jobLink, source) into automatic_mailer/pending_manual.json and run `npm run dry-run:manual` to verify. Do NOT send any emails yet—wait for my confirmation.
+Segregate Leads into 2 Buckets (Do NOT mix them):
+
+1. BUCKET A — Email Outreach Leads -> `automatic_mailer/pending_manual.json`
+   - Include ONLY non-walk-in roles with direct HR/recruiter/company email IDs.
+   - Location: Pan-India & Remote EXCEPT Delhi, New Delhi, Noida, Gurgaon/Gurugram, and NCR.
+   - Deduplicate against Job_Applications_Tracker.xlsx, sent_history.json, and pending_auto_sourced.json; keep 1 primary recruiter per company.
+   - Save (`company`, `email`, `role`, `location`, `recruiterName`, `jobLink`, `source`) into `automatic_mailer/pending_manual.json` and run `npm run dry-run:manual`.
+
+2. BUCKET B — Hyderabad Walk-In Drives (Next 7 Days) -> `Hyderabad_Walkins_Tracker.xlsx`
+   - Segregate ALL Hyderabad walk-in drives happening in the next 7 days OUT of the email queue (do NOT put walk-in drives into `pending_manual.json` and do NOT email them).
+   - Location: Hyderabad only (HITEC City, Madhapur, Gachibowli, Kondapur, Financial District, Begumpet, Uppal, etc.).
+   - Collect all attendance details: Drive Date & Day, Reporting Time / Slot, Company Name, Role, Experience & Skills, Full Venue Address & Landmark (plus Google Maps link if shown), HR Contact Name, HR Email / Phone, Pre-Registration Requirement/Link (Direct Walk-in vs Must Register Online), Documents/Items to Carry (printed resumes, govt ID proof, passport photos, laptop if coding test), and Source URL.
+   - Append unique upcoming drives (avoiding duplicates) into `Hyderabad_Walkins_Tracker.xlsx` at project root sorted chronologically by Drive Date.
+
+Do NOT send any emails yet—present both summaries (Bucket A ready-to-email count + Bucket B Hyderabad Walk-In schedule table) and wait for my confirmation.
 ```
 
 > **Note for Chrome Connection:** Make sure Google Chrome is open, signed in to LinkedIn & Naukri, and Remote Debugging is enabled at `chrome://inspect/#remote-debugging`.
 
 ---
 
-### Mode 2: Manual Paste Mode (Chat Text → `pending_manual.json`)
-*Use this when you already copied job posts or recruiter emails yourself.*
-
-```text
-Extract company name, HR/recruiter email, posted role, location, and recruiter name from the text below. Skip duplicates already in Job_Applications_Tracker.xlsx or sent_history.json, append the clean leads into automatic_mailer/pending_manual.json, and run `npm run dry-run:manual` to verify without sending any emails:
-
-[PASTE LINKEDIN POSTS / EMAILS HERE]
-```
-
----
-
-### Mode 3: Send Manual Queue Mode (`pending_manual.json` → Gmail + Excel Tracker)
-*Sends all staged leads from `pending_manual.json`, removes each sent lead from the pending file, and appends all records to `Job_Applications_Tracker.xlsx`.*
+### Mode 2: Send Queued Emails (`pending_manual.json` → Gmail + `Job_Applications_Tracker.xlsx`)
+*Dispatches only the non-walk-in email leads staged by Mode 1, clears `pending_manual.json`, and logs every sent mail to `Job_Applications_Tracker.xlsx`.*
 
 ```text
 Send all emails currently staged in automatic_mailer/pending_manual.json with my PDF resume attached. Verify each sent lead is removed from pending_manual.json and appended to Job_Applications_Tracker.xlsx and sent_history.json, then show me the final count.
@@ -153,53 +154,12 @@ Send all emails currently staged in automatic_mailer/pending_manual.json with my
 
 ---
 
-### Mode 4: Auto-Sourced Batch Send Mode (`pending_auto_sourced.json` → Gmail + Excel Tracker)
-*Safely sends a controlled daily batch (e.g., 30–50 emails) from your 940-lead auto-sourced backlog to protect Gmail deliverability.*
-
-```text
-Preview the next 30 leads from automatic_mailer/pending_auto_sourced.json (verify zero duplicates against Job_Applications_Tracker.xlsx and sent_history.json). After verification, send this batch of 30 emails, remove the sent leads from pending_auto_sourced.json, and update Job_Applications_Tracker.xlsx.
-```
-
----
-
-### Mode 5: Quick Test Email Mode (`dev.manitharunreddy@gmail.com`)
+### Mode 3: Quick Test Email Mode (`dev.manitharunreddy@gmail.com`)
 *Sends a single test application to your secondary email to verify formatting, links, and PDF attachment.*
 
 ```text
 Send a test Full-Stack Developer outreach email to dev.manitharunreddy@gmail.com using send_jobs.js and confirm the subject, attachment, and tracker update.
 ```
-
----
-
-### Mode 6: Hyderabad Walk-In Drives Mode (Next 7 Days → `Hyderabad_Walkins_Tracker.xlsx`)
-*Opens Chrome, searches Naukri (Walk-in filter) and LinkedIn posts for upcoming walk-in interview drives in Hyderabad over the next 7 days, and saves all venue, timing, contact, and preparation details into a separate Excel sheet (`Hyderabad_Walkins_Tracker.xlsx`).*
-
-```text
-Open Chrome via the browser agent and search Naukri (Walk-in jobs in Hyderabad) and LinkedIn (Hyderabad walk-in hiring posts from the past 7 days) for all upcoming walk-in interview drives happening over the next 1 week (next 7 days from today).
-
-Strict Filters:
-- Location: Hyderabad only (HITEC City, Madhapur, Gachibowli, Kondapur, Financial District, Begumpet, Uppal, etc.).
-- Roles: Full-Stack Developer, Frontend Developer, Backend Developer, React.js Developer, Node.js Developer, MERN Stack, TypeScript, Web / Software Engineer.
-- Experience Match: 2 to 6 years (my experience is 4 years; exclude fresher-only drives and 7+ yrs minimum / pure Java / .NET / PHP / non-tech BPO drives).
-- Date Window: Strictly walk-ins scheduled within the next 7 days from today (ignore expired dates).
-
-For each verified walk-in drive, collect ALL details needed to attend:
-1. Drive Date(s) & Day
-2. Reporting Time / Interview Slot
-3. Company Name
-4. Role / Job Title
-5. Experience Required & Key Skills
-6. Full Venue Address & Nearest Landmark / Area (plus Google Maps link if available)
-7. HR / Contact Person Name
-8. HR Email / Contact Phone
-9. Pre-Registration Link / Requirement (Direct Walk-in vs Must Register / Apply Online First)
-10. Documents & Items to Carry (printed resumes, govt ID proof, passport photos, laptop if coding test, etc.)
-11. Source (Naukri / LinkedIn) & Direct Post URL
-
-Save and append all unique upcoming drives (avoiding duplicates) into a separate Excel workbook at the project root: `Hyderabad_Walkins_Tracker.xlsx` (using `automatic_mailer/node_modules/xlsx`, cleanly formatted with auto column widths and sorted by Drive Date). Show me a summary table of all upcoming Hyderabad walk-ins sorted chronologically.
-```
-
-> **Note:** `Hyderabad_Walkins_Tracker.xlsx` is completely separate from `Job_Applications_Tracker.xlsx` and does not send any emails.
 
 ---
 
