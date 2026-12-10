@@ -4,14 +4,14 @@
   "description": "Automated, highly-personalized cold email outreach system for job applications",
   "main": "send_jobs.js",
   "scripts": {
+    "dry-run:manual": "node send_jobs.js --source manual --dry-run",
+    "dry-run:auto": "node send_jobs.js --source auto --dry-run",
+    "send:manual": "node send_jobs.js --source manual --send",
+    "send:auto": "node send_jobs.js --source auto --send",
     "dry-run": "node send_jobs.js --dry-run",
     "send": "node send_jobs.js --send",
-    "preview": "node send_jobs.js --dry-run",
     "history": "node send_jobs.js --history",
-    "source-leads": "node lead_sourcer.js",
-    "sourcer-daemon": "node sourcer_daemon.js",
-    "pending": "node dispatch_pending.js --preview",
-    "send-pending": "node dispatch_pending.js --send"
+    "sync-excel": "node excel_tracker.js"
   },
   "keywords": [
     "email",

@@ -16,8 +16,8 @@ TECHNICAL SKILLS
 - Development Tools: Git, GitHub, Postman, Docker, Linux, Nginx, PM2
 
 PROFESSIONAL EXPERIENCE
-Young Minds Technology Solutions Pvt. Ltd., Hyderabad, India
-Full-Stack Web Developer | 27 October 2022 – 2 November 2026
+Young Minds Technology Solutions Pvt. Ltd., Tirupati, India
+Full-Stack Web Developer | 27 October 2022 – 27 October 2026
 - Developed and maintained full-stack web applications for retail management, restaurant operations, POS billing, and enterprise inventory management using React.js, Node.js, Express.js, TypeScript, and SQL databases.
 - Offline POS Development: Contributed to the development of an offline-first retail POS ecosystem using Electron.js, Express.js, and SQLite, supporting 6 retail outlets and processing 700+ daily transactions per store while maintaining local billing functionality during internet outages.
 - Data Synchronization: Implemented bidirectional WebSocket-based synchronization between local POS applications and cloud services, supporting transaction synchronization between offline outlets and centralized systems.

@@ -22,6 +22,7 @@ require("dotenv").config({ path: path.join(__dirname, ".env") });
 const nodemailer = require("nodemailer");
 const XLSX = require("xlsx");
 const mammoth = require("mammoth");
+const { recordToExcel } = require("./excel_tracker");
 
 // ─── ANSI Styling Helpers ──────────────────────────────────────
 const C = {
@@ -80,7 +81,9 @@ const CONFIG = {
   jitterMs: 2000,    // 0-2s random jitter (3-5s total)
   previewFile: path.join(__dirname, "preview_emails.json"),
   historyFile: path.join(__dirname, "sent_history.json"),
-  resumePdfFile: path.join(__dirname, "manitharunreddy_resume_full_stack_developer.pdf"),
+  resumePdfFile: fs.existsSync(path.join(__dirname, "..", "manitharunreddy_resume_full_stack_developer.pdf"))
+    ? path.join(__dirname, "..", "manitharunreddy_resume_full_stack_developer.pdf")
+    : path.join(__dirname, "manitharunreddy_resume_full_stack_developer.pdf"),
   resumeTxtFile: path.join(__dirname, "resume.txt"),
 };
 
@@ -108,15 +111,42 @@ function saveHistory(history) {
 
 function recordSent(recipientEmail, company, role, messageId, status = "SENT") {
   const history = loadHistory();
-  history.push({
+  const entry = {
     timestamp: new Date().toISOString(),
     recipientEmail: recipientEmail.toLowerCase().trim(),
     company: company.trim(),
     role: role.trim(),
     status,
     messageId,
-  });
+  };
+  history.push(entry);
   saveHistory(history);
+  try {
+    recordToExcel(entry);
+  } catch (err) {
+    // Graceful fallback if Excel write has permission issue
+  }
+}
+
+/**
+ * Removes a successfully sent lead from the active pending JSON file.
+ */
+function removeLeadFromPendingJson(filePath, email) {
+  if (!filePath || !filePath.endsWith(".json") || !fs.existsSync(filePath)) return;
+  try {
+    const raw = fs.readFileSync(filePath, "utf-8");
+    const list = JSON.parse(raw);
+    if (Array.isArray(list)) {
+      const normalized = email.toLowerCase().trim();
+      const updated = list.filter((item) => {
+        const itemEmail = (item.email || item.targetEmail || item.hrEmail || "").toLowerCase().trim();
+        return itemEmail !== normalized;
+      });
+      fs.writeFileSync(filePath, JSON.stringify(updated, null, 2), "utf-8");
+    }
+  } catch (err) {
+    log.warn(`Could not remove ${email} from ${path.basename(filePath)}: ${err.message}`);
+  }
 }
 
 function isAlreadySent(email, history) {
@@ -236,7 +266,11 @@ function parseMarkdown(filePath) {
  * Parses JSON (.json) input files.
  */
 function parseJson(filePath) {
+  if (!fs.existsSync(filePath)) return [];
   const content = fs.readFileSync(filePath, "utf-8");
+  if (!content || content.trim() === "" || content.trim() === "[]") {
+    return [];
+  }
   const data = JSON.parse(content);
   if (!Array.isArray(data)) {
     throw new Error("JSON file must contain an array of job application objects.");
@@ -247,6 +281,7 @@ function parseJson(filePath) {
       email: item.email || item.targetEmail || item.hrEmail || item["HR Email"] || "",
       role: item.role || item.position || "Full-Stack Developer",
       location: item.location || "",
+      recruiterName: item.recruiterName || item.recruiter || "",
       jobLink: item.jobLink || item.link || "",
       companyContext: item.companyContext || item.context || "",
     }))
@@ -322,12 +357,8 @@ function parseSingleLead(leadStr) {
 function findDefaultInputFile() {
   const files = fs.readdirSync(__dirname);
   const preferred = [
-    "pending_leads.json",
-    "fresh_verified_leads.json",
-    "fresh_chennai_leads.json",
-    "job_applications.xlsx",
-    "job_applications.csv",
-    "job_opportunities_curated.md",
+    "pending_manual.json",
+    "pending_auto_sourced.json",
   ];
 
   for (const name of preferred) {
@@ -336,16 +367,17 @@ function findDefaultInputFile() {
     }
   }
 
-  const supportedExts = [".xlsx", ".xls", ".csv", ".md", ".docx", ".json"];
+  const supportedExts = [".json", ".xlsx", ".xls", ".csv", ".md", ".docx"];
   for (const ext of supportedExts) {
     const match = files.find(
       (f) =>
         f.toLowerCase().endsWith(ext) &&
         !f.startsWith("~$") &&
         f.toLowerCase() !== "package.json" &&
+        f.toLowerCase() !== "package-lock.json" &&
         f.toLowerCase() !== "preview_emails.json" &&
         f.toLowerCase() !== "sent_history.json" &&
-        f.toLowerCase() !== "sent_history_legacy_backup.json"
+        f.toLowerCase() !== "sent_history_backup.json"
     );
     if (match) return { file: path.join(__dirname, match), ext };
   }
@@ -384,23 +416,31 @@ function generateOutreachEmail(app) {
   }
 
   // ── 2. Dynamic Role Classification & Tech Stack / Experience Tailoring ──
-  let roleType = "fullstack";
-  if (
+  const isFullStackExplicit =
+    roleLower.includes("full stack") ||
+    roleLower.includes("fullstack") ||
+    roleLower.includes("full-stack") ||
+    roleLower.includes("mern");
+  const hasFrontend =
     roleLower.includes("frontend") ||
     roleLower.includes("front end") ||
-    roleLower.includes("ui") ||
-    (roleLower.includes("react") && !roleLower.includes("node") && !roleLower.includes("full")) ||
+    /\bui\b/.test(roleLower) ||
+    roleLower.includes("react") ||
     roleLower.includes("web developer") ||
-    roleLower.includes("javascript")
-  ) {
-    roleType = "frontend";
-  } else if (
+    roleLower.includes("javascript");
+  const hasBackend =
     roleLower.includes("backend") ||
     roleLower.includes("back end") ||
     roleLower.includes("node") ||
-    roleLower.includes("api")
-  ) {
-    roleType = "backend";
+    /\bapis?\b/.test(roleLower);
+
+  let roleType = "fullstack";
+  if (!isFullStackExplicit && !(hasFrontend && hasBackend)) {
+    if (hasFrontend) {
+      roleType = "frontend";
+    } else if (hasBackend) {
+      roleType = "backend";
+    }
   }
 
   let roleIntro = "";
@@ -550,20 +590,8 @@ function createTransport() {
 }
 
 // ─── Attachments Verifier ──────────────────────────────────────
-function getAttachments(company = "") {
+function getAttachments() {
   const attachments = [];
-  if (company) {
-    const safeComp = company.replace(/[^a-zA-Z0-9_-]/g, "_").replace(/_+/g, "_");
-    const tailoredPath = path.join(__dirname, "dist_resumes", `Manitharun_Reddy_${safeComp}.pdf`);
-    if (fs.existsSync(tailoredPath)) {
-      attachments.push({
-        filename: path.basename(tailoredPath),
-        path: tailoredPath,
-      });
-      return attachments;
-    }
-  }
-
   if (fs.existsSync(CONFIG.resumePdfFile)) {
     attachments.push({
       filename: path.basename(CONFIG.resumePdfFile),
@@ -631,7 +659,7 @@ async function runDryRun(entries, force = false) {
 }
 
 // ─── SEND Mode ─────────────────────────────────────────────────
-async function runSend(entries, force = false) {
+async function runSend(entries, force = false, sourceFilePath = null) {
   log.header("🚀 SENDING OUTREACH EMAILS via Gmail SMTP");
 
   const transporter = createTransport();
@@ -683,6 +711,9 @@ async function runSend(entries, force = false) {
       const info = await transporter.sendMail(mailOptions);
       sent++;
       recordSent(app.email, app.company, app.role, info.messageId, "SENT");
+      if (sourceFilePath) {
+        removeLeadFromPendingJson(sourceFilePath, app.email);
+      }
       log.email(i + 1, entries.length, app.email, app.company, app.role, "sent");
     } catch (err) {
       failed++;
@@ -711,6 +742,9 @@ async function runSend(entries, force = false) {
   if (skipped > 0) log.info(`Skipped (Duplicates): ${skipped}`);
   if (failed > 0) log.error(`Failed Deliveries:    ${failed}`);
   log.info(`Total Processed:      ${entries.length}`);
+  if (sourceFilePath && fs.existsSync(sourceFilePath)) {
+    log.info(`Active queue (${path.basename(sourceFilePath)}) updated.`);
+  }
   console.log("");
 }
 
@@ -762,57 +796,85 @@ async function main() {
 
   // Determine input source
   let entries = [];
+  let activeSourceFilePath = null;
   const addIdx = args.indexOf("--add");
   const inputIdx = args.indexOf("--input") !== -1 ? args.indexOf("--input") : args.indexOf("-i");
+  const sourceManual = (args.includes("--source") && args[args.indexOf("--source") + 1] === "manual") || args.includes("--manual");
+  const sourceAuto = (args.includes("--source") && args[args.indexOf("--source") + 1] === "auto") || args.includes("--auto");
 
   if (addIdx !== -1 && args[addIdx + 1]) {
     const leadStr = args[addIdx + 1];
     log.info(`Parsing single lead from CLI: "${leadStr}"`);
     entries = parseSingleLead(leadStr);
+  } else if (sourceManual) {
+    activeSourceFilePath = path.join(__dirname, "pending_manual.json");
+    if (!fs.existsSync(activeSourceFilePath)) {
+      fs.writeFileSync(activeSourceFilePath, "[]", "utf-8");
+    }
+    entries = parseJson(activeSourceFilePath);
+    if (entries.length === 0) {
+      log.info(`pending_manual.json is currently empty (0 leads).`);
+      log.info(`Paste job posts or recruiter emails into chat or use: node send_jobs.js --add "Company | email | Role | Location"`);
+      process.exit(0);
+    }
+    log.info(`Using manual pending queue: ${path.basename(activeSourceFilePath)} (${entries.length} leads)`);
+  } else if (sourceAuto) {
+    activeSourceFilePath = path.join(__dirname, "pending_auto_sourced.json");
+    if (!fs.existsSync(activeSourceFilePath)) {
+      fs.writeFileSync(activeSourceFilePath, "[]", "utf-8");
+    }
+    entries = parseJson(activeSourceFilePath);
+    if (entries.length === 0) {
+      log.info(`pending_auto_sourced.json is currently empty (0 leads).`);
+      process.exit(0);
+    }
+    log.info(`Using auto-sourced pending queue: ${path.basename(activeSourceFilePath)} (${entries.length} leads)`);
   } else if (inputIdx !== -1 && args[inputIdx + 1]) {
-    const customFile = path.resolve(process.cwd(), args[inputIdx + 1]);
-    if (!fs.existsSync(customFile)) {
-      log.error(`Specified input file does not exist: ${customFile}`);
+    activeSourceFilePath = path.resolve(process.cwd(), args[inputIdx + 1]);
+    if (!fs.existsSync(activeSourceFilePath)) {
+      log.error(`Specified input file does not exist: ${activeSourceFilePath}`);
       process.exit(1);
     }
-    const ext = path.extname(customFile).toLowerCase();
-    log.info(`Reading custom input file: ${path.basename(customFile)} (${ext})`);
+    const ext = path.extname(activeSourceFilePath).toLowerCase();
+    log.info(`Reading custom input file: ${path.basename(activeSourceFilePath)} (${ext})`);
 
     if (ext === ".xlsx" || ext === ".xls" || ext === ".csv") {
-      entries = parseExcelOrCsv(customFile);
+      entries = parseExcelOrCsv(activeSourceFilePath);
     } else if (ext === ".md") {
-      entries = parseMarkdown(customFile);
+      entries = parseMarkdown(activeSourceFilePath);
     } else if (ext === ".json") {
-      entries = parseJson(customFile);
+      entries = parseJson(activeSourceFilePath);
     } else if (ext === ".docx") {
-      entries = await parseDocx(customFile);
+      entries = await parseDocx(activeSourceFilePath);
     } else {
       log.error(`Unsupported file extension: ${ext}`);
       process.exit(1);
     }
   } else {
-    // Search for default input files
-    const found = findDefaultInputFile();
-    if (!found) {
-      log.error("No input data file found (.xlsx, .csv, .md, .docx, .json).");
-      console.log(`\nUsage examples:`);
-      console.log(`  ${C.cyan}node send_jobs.js --dry-run${C.reset}                        (Auto-detects file and previews)`);
-      console.log(`  ${C.cyan}node send_jobs.js --send${C.reset}                           (Auto-detects file and sends)`);
-      console.log(`  ${C.cyan}node send_jobs.js --input job_opportunities.md --dry-run${C.reset} (Preview markdown list)`);
-      console.log(`  ${C.cyan}node send_jobs.js --add "Acme Corp | hr@acme.com | React Dev | Hyderabad" --dry-run${C.reset}`);
-      console.log(`  ${C.cyan}node send_jobs.js --history${C.reset}                        (View all sent applications)`);
-      process.exit(1);
-    }
+    // Default fallback: Check pending_manual.json first if non-empty; otherwise pending_auto_sourced.json
+    const manualPath = path.join(__dirname, "pending_manual.json");
+    const autoPath = path.join(__dirname, "pending_auto_sourced.json");
 
-    log.info(`Auto-detected input source: ${path.basename(found.file)} (${found.ext})`);
-    if (found.ext === ".xlsx" || found.ext === ".xls" || found.ext === ".csv") {
-      entries = parseExcelOrCsv(found.file);
-    } else if (found.ext === ".md") {
-      entries = parseMarkdown(found.file);
-    } else if (found.ext === ".json") {
-      entries = parseJson(found.file);
-    } else if (found.ext === ".docx") {
-      entries = await parseDocx(found.file);
+    if (fs.existsSync(manualPath) && JSON.parse(fs.readFileSync(manualPath, "utf-8") || "[]").length > 0) {
+      activeSourceFilePath = manualPath;
+      entries = parseJson(manualPath);
+      log.info(`Auto-detected manual queue: ${path.basename(manualPath)} (${entries.length} leads)`);
+    } else if (fs.existsSync(autoPath) && JSON.parse(fs.readFileSync(autoPath, "utf-8") || "[]").length > 0) {
+      activeSourceFilePath = autoPath;
+      entries = parseJson(autoPath);
+      log.info(`Auto-detected auto-sourced queue: ${path.basename(autoPath)} (${entries.length} leads)`);
+    } else {
+      const found = findDefaultInputFile();
+      if (!found) {
+        log.error("No input data file found (.xlsx, .csv, .md, .docx, .json).");
+        process.exit(1);
+      }
+      activeSourceFilePath = found.file;
+      log.info(`Auto-detected input source: ${path.basename(found.file)} (${found.ext})`);
+      if (found.ext === ".json") entries = parseJson(found.file);
+      else if (found.ext === ".xlsx" || found.ext === ".xls" || found.ext === ".csv") entries = parseExcelOrCsv(found.file);
+      else if (found.ext === ".md") entries = parseMarkdown(found.file);
+      else if (found.ext === ".docx") entries = await parseDocx(found.file);
     }
   }
 
@@ -832,7 +894,7 @@ async function main() {
   if (isDryRun) {
     await runDryRun(entries, force);
   } else if (isSend) {
-    await runSend(entries, force);
+    await runSend(entries, force, activeSourceFilePath);
   }
 }
 

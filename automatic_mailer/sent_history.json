@@ -1,410 +1,226 @@
 [
   {
-    "timestamp": "2026-11-19T07:42:12.111Z",
+    "timestamp": "2026-12-09T14:10:41.050Z",
     "recipientEmail": "dev.manitharunreddy@gmail.com",
-    "company": "TechPulse Systems",
+    "company": "Test TechPulse",
     "role": "Full-Stack Developer",
     "status": "SENT",
-    "messageId": "<f1e61002-175d-cd08-0f29-ca8a58194312@gmail.com>"
+    "messageId": "<5cb766c7-9819-6baf-0a96-fad85b0c1fed@gmail.com>"
   },
   {
-    "timestamp": "2026-11-19T08:06:33.161Z",
-    "recipientEmail": "pcratechno@gmail.com",
-    "company": "PCRA Technologies",
+    "timestamp": "2026-12-09T14:43:00.693Z",
+    "recipientEmail": "hr@logiquad.com",
+    "company": "LogiQuad Solutions",
+    "role": "Full Stack AI-Native Engineer (React, Next.js, Node)",
+    "status": "SENT",
+    "messageId": "<e61a724e-8be7-d32f-be85-0d0d7d5d0ad9@gmail.com>"
+  },
+  {
+    "timestamp": "2026-12-09T14:43:07.944Z",
+    "recipientEmail": "sunny@hotreloads.com",
+    "company": "HotReloads Digital",
+    "role": "Frontend Developer (React.js / Next.js) / Backend Developer (NestJS / Node.js)",
+    "status": "SENT",
+    "messageId": "<fb9fa327-b7b9-6f42-3b9b-cec1832e5f95@gmail.com>"
+  },
+  {
+    "timestamp": "2026-12-09T14:43:15.204Z",
+    "recipientEmail": "kranthi.kumar@devitechs.com",
+    "company": "DEVI TECHNOLOGIES",
+    "role": "Full Stack Engineer / OSDK TypeScript Engineer",
+    "status": "SENT",
+    "messageId": "<41970e01-beaa-aeb8-0a48-c007634e8678@gmail.com>"
+  },
+  {
+    "timestamp": "2026-12-09T14:43:24.004Z",
+    "recipientEmail": "manish.s@otomeyt.ai",
+    "company": "Otomeyt AI",
+    "role": "Full Stack Developer - ReactJS",
+    "status": "SENT",
+    "messageId": "<b705956f-e2a1-7096-c3c3-3bf3ce8642ed@gmail.com>"
+  },
+  {
+    "timestamp": "2026-12-09T14:43:32.040Z",
+    "recipientEmail": "rashmi.k@capabiliq.com",
+    "company": "Capabiliq",
+    "role": "Senior Software Engineer (ReactJS + AWS)",
+    "status": "SENT",
+    "messageId": "<0371ca72-1949-a1e5-d641-d12fe1f6c2d7@gmail.com>"
+  },
+  {
+    "timestamp": "2026-12-09T14:43:40.335Z",
+    "recipientEmail": "gvmcrew1@gmail.com",
+    "company": "Gvmcrew",
+    "role": "Full-Stack Engineer (React.js, Next.js, TypeScript)",
+    "status": "SENT",
+    "messageId": "<e67152a3-3bde-590c-1f6f-8bafb591e1da@gmail.com>"
+  },
+  {
+    "timestamp": "2026-12-09T14:43:48.669Z",
+    "recipientEmail": "priyadarshini.chatti@staffbees.com",
+    "company": "Staffbee Solutions INC",
     "role": "Full Stack Developer",
     "status": "SENT",
-    "messageId": "<c0fb89b2-8291-ecad-9f56-6fca57a18558@gmail.com>"
+    "messageId": "<2a7f34f6-8e5f-a737-fc85-c0409bb8d475@gmail.com>"
   },
   {
-    "timestamp": "2026-11-19T08:06:40.193Z",
-    "recipientEmail": "hr@inspironinfoinc.com",
-    "company": "Inspiron Info Solutions",
-    "role": "Full Stack / Node.js Developer",
+    "timestamp": "2026-12-09T14:43:56.209Z",
+    "recipientEmail": "udayasri.m@martinettechnologies.com",
+    "company": "Martinet Technologies",
+    "role": "Senior React.js Developer (GraphQL, TypeScript)",
     "status": "SENT",
-    "messageId": "<ad71a57f-4df4-c773-9719-317ff4308eb5@gmail.com>"
+    "messageId": "<b86bcde5-b1ee-297c-c6fa-9d53d671d070@gmail.com>"
   },
   {
-    "timestamp": "2026-11-19T08:06:48.367Z",
-    "recipientEmail": "pragya@orcapod.work",
-    "company": "Orcapod Consulting",
-    "role": "Full Stack Developer",
-    "status": "SENT",
-    "messageId": "<01c056cf-130a-9ed6-780b-f50a624b3b5c@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:06:55.723Z",
-    "recipientEmail": "renisha.panchal@ascendion.com",
-    "company": "Ascendion",
+    "timestamp": "2026-12-09T14:44:04.719Z",
+    "recipientEmail": "bonthala.rkiran@tcs.com",
+    "company": "Tata Consultancy Services (TCS)",
     "role": "React Full Stack Developer",
     "status": "SENT",
-    "messageId": "<54211fca-7288-0f8d-26f3-53bb0d1364bf@gmail.com>"
+    "messageId": "<440eb270-a395-abdb-c640-75448fba894f@gmail.com>"
   },
   {
-    "timestamp": "2026-11-19T08:07:02.873Z",
-    "recipientEmail": "jyothi.samudram@lawinorder.com",
-    "company": "Law In Order",
-    "role": "Full Stack Software Engineer",
+    "timestamp": "2026-12-09T14:44:11.687Z",
+    "recipientEmail": "dedeepya@quadrylcorp.com",
+    "company": "Quadryl Corp (Client: DXC Technologies)",
+    "role": "Full Stack Developer (React JS, Next.js)",
     "status": "SENT",
-    "messageId": "<980f66d3-95bd-2e17-9145-30383f1f56d7@gmail.com>"
+    "messageId": "<1f0a550d-f0b6-1f9a-b8cd-d7a3c0d9e244@gmail.com>"
   },
   {
-    "timestamp": "2026-11-19T08:07:10.306Z",
-    "recipientEmail": "contact@cybotrix.com",
-    "company": "Cybotrix Technologies",
-    "role": "Full Stack / React Developer",
+    "timestamp": "2026-12-09T14:44:19.807Z",
+    "recipientEmail": "sonalipatilitrecruiter@gmail.com",
+    "company": "Independent IT Recruitment",
+    "role": "Senior Full-Stack Engineer (React)",
     "status": "SENT",
-    "messageId": "<a0295a2f-afb1-0afe-4044-7dd1a64dfe97@gmail.com>"
+    "messageId": "<4e2e267e-fc5b-6309-87fd-476eaf0875c8@gmail.com>"
   },
   {
-    "timestamp": "2026-11-19T08:07:18.459Z",
-    "recipientEmail": "careersindia2@cognizant.com",
-    "company": "Cognizant Technology Solutions",
-    "role": "Full Stack Developer",
+    "timestamp": "2026-12-09T14:44:27.594Z",
+    "recipientEmail": "talent+raudom@rc60.com",
+    "company": "Livemindz",
+    "role": "MERN Stack Developer",
     "status": "SENT",
-    "messageId": "<805b18d6-a2f8-1b95-5640-602c3bb79729@gmail.com>"
+    "messageId": "<d11afd32-737f-c966-6495-0bc2555138c1@gmail.com>"
   },
   {
-    "timestamp": "2026-11-19T08:07:26.852Z",
-    "recipientEmail": "sadhanapatil@virtusa.com",
-    "company": "Virtusa",
+    "timestamp": "2026-12-09T14:44:34.761Z",
+    "recipientEmail": "hr@nititechnologiesindia.com",
+    "company": "Niti Technologies India Software",
+    "role": "Frontend Developer / MERN Stack Developer / Full Stack Developer",
+    "status": "SENT",
+    "messageId": "<ad68a388-180d-776c-ef99-8e19a51fba56@gmail.com>"
+  },
+  {
+    "timestamp": "2026-12-09T14:44:42.027Z",
+    "recipientEmail": "rthakur@judge.com",
+    "company": "The Judge Group",
+    "role": "Lead Full-Stack Software Engineer (React.js, TypeScript & PostgreSQL)",
+    "status": "SENT",
+    "messageId": "<741ec0e4-442e-cc73-6d35-9e2dd2ad5bc7@gmail.com>"
+  },
+  {
+    "timestamp": "2026-12-09T14:44:49.811Z",
+    "recipientEmail": "anushkaequavantage@gmail.com",
+    "company": "Equavantage Consultancy",
+    "role": "Full Stack Developer (Node.js, React.js, Next.js)",
+    "status": "SENT",
+    "messageId": "<1cbcbee0-8d65-c3d3-b9b4-92a9276ae8dd@gmail.com>"
+  },
+  {
+    "timestamp": "2026-12-09T14:44:57.701Z",
+    "recipientEmail": "raj@aspirox.co.in",
+    "company": "Aspirox Pvt. Ltd.",
+    "role": "Full Stack Developer - Node.js + React.js",
+    "status": "SENT",
+    "messageId": "<a23e82fd-192a-c4a7-d72b-61963d1a23b7@gmail.com>"
+  },
+  {
+    "timestamp": "2026-12-09T14:45:06.387Z",
+    "recipientEmail": "mounika-d@hcl-software.com",
+    "company": "HCLTech",
     "role": "React.js Developer",
     "status": "SENT",
-    "messageId": "<4a1fd9bd-1e53-931e-1387-420077f5c468@gmail.com>"
+    "messageId": "<842846c8-5cac-69db-d1e0-f17b5821a8e0@gmail.com>"
   },
   {
-    "timestamp": "2026-11-19T08:07:34.553Z",
-    "recipientEmail": "kiran.devaraj@gyansys.com",
-    "company": "GyanSys Inc",
-    "role": "React JS Developer",
+    "timestamp": "2026-12-09T14:45:13.874Z",
+    "recipientEmail": "reema.b@focusinfotech.com",
+    "company": "Future Focus Infotech",
+    "role": "MERN Full Stack Developer",
     "status": "SENT",
-    "messageId": "<dfe23bc3-1752-e4e4-10f8-93845a48a58e@gmail.com>"
+    "messageId": "<d2f6d23e-6514-c9b5-3123-6ee1ecf090f5@gmail.com>"
   },
   {
-    "timestamp": "2026-11-19T08:07:42.046Z",
-    "recipientEmail": "shreya.b@kudzuinfotech.com",
-    "company": "Kudzu Infotech",
-    "role": "Frontend Developer",
+    "timestamp": "2026-12-09T14:45:20.535Z",
+    "recipientEmail": "hr@housewise.in",
+    "company": "Housewise Services",
+    "role": "Fullstack Developer (Remote)",
     "status": "SENT",
-    "messageId": "<60e76362-e89d-713c-e4c5-9667fc089f56@gmail.com>"
+    "messageId": "<2195edd6-e045-ac17-f44e-b961eb105413@gmail.com>"
   },
   {
-    "timestamp": "2026-11-19T08:07:49.586Z",
-    "recipientEmail": "neelam.tiwari@futurevarsity.edu.in",
-    "company": "Future Varsity",
-    "role": "Junior Frontend Developer",
+    "timestamp": "2026-12-09T14:45:27.799Z",
+    "recipientEmail": "bhumi.dixit@cloverinfotech.com",
+    "company": "Clover Infotech",
+    "role": "Full Stack Developer (React)",
     "status": "SENT",
-    "messageId": "<a7c26073-2d75-bb4d-c08c-5dbb874324d2@gmail.com>"
+    "messageId": "<a33a0493-ddf0-37be-814c-d7a7e83cec82@gmail.com>"
   },
   {
-    "timestamp": "2026-11-19T08:07:56.826Z",
-    "recipientEmail": "hr@futurevarsity.edu.in",
-    "company": "Future Varsity HR",
-    "role": "Junior Frontend Developer",
+    "timestamp": "2026-12-09T14:45:38.338Z",
+    "recipientEmail": "flywingshr011@gmail.com",
+    "company": "Flywings HR Services",
+    "role": "Full Stack Developer (React.js)",
     "status": "SENT",
-    "messageId": "<00f035e3-b62f-023f-d673-c03067d61054@gmail.com>"
+    "messageId": "<d60dddf1-4517-52bf-da2e-6e804737583e@gmail.com>"
   },
   {
-    "timestamp": "2026-11-19T08:08:03.747Z",
-    "recipientEmail": "pankaj@destinyhrgroup.com",
-    "company": "Destiny HR Group",
-    "role": "Frontend React Developer",
+    "timestamp": "2026-12-09T14:45:47.464Z",
+    "recipientEmail": "hr.hireresource@gmail.com",
+    "company": "Talent Management Consultant",
+    "role": "Backend Developer (Node.js, TypeScript, Next.js)",
     "status": "SENT",
-    "messageId": "<2232b7c7-5b8f-70f4-d2cc-01b6a5bb2040@gmail.com>"
+    "messageId": "<207723f6-489b-0e08-25f0-0a318e1a1c5c@gmail.com>"
   },
   {
-    "timestamp": "2026-11-19T08:08:11.506Z",
-    "recipientEmail": "info@digirecruitx.com",
-    "company": "DigiRecruitx",
-    "role": "Frontend React Developer",
+    "timestamp": "2026-12-09T14:45:54.533Z",
+    "recipientEmail": "hr@gatpsolutions.com",
+    "company": "Aetius Outsourcing Consulting (Gatp Solutions)",
+    "role": "Automation & Full-Stack Engineer (JavaScript, Node.js, React.js)",
     "status": "SENT",
-    "messageId": "<debedc69-0d5a-41c5-73c8-ac0061c0482d@gmail.com>"
+    "messageId": "<68f6d1f9-16e6-89e9-1e71-01a20daf0617@gmail.com>"
   },
   {
-    "timestamp": "2026-11-19T08:08:19.574Z",
-    "recipientEmail": "cv@gainformatics.com",
-    "company": "G.A. Informatics",
-    "role": "Frontend Web Developer",
+    "timestamp": "2026-12-09T14:46:02.119Z",
+    "recipientEmail": "careers@obbian.com",
+    "company": "Obbian",
+    "role": "Fullstack Developer - Backend Engineering (NestJS, Next.js, React.js)",
     "status": "SENT",
-    "messageId": "<5e1c731f-4d8d-b4e4-73f2-877d08eea48f@gmail.com>"
+    "messageId": "<cba665cd-b473-8785-78f1-4171b5b4c6d7@gmail.com>"
   },
   {
-    "timestamp": "2026-11-19T08:08:26.895Z",
-    "recipientEmail": "hr@codecrux.com",
-    "company": "CodeCrux Web Technologies",
-    "role": "React Developer",
+    "timestamp": "2026-12-10T12:19:43.124Z",
+    "recipientEmail": "hr@aielconsulting.com",
+    "company": "AIEL Consulting Services",
+    "role": "React.js Developer (3+ Years)",
     "status": "SENT",
-    "messageId": "<742c9a44-cc1e-1999-a87c-60fce6873c3b@gmail.com>"
+    "messageId": "<ee28e2b3-4126-cb77-7458-6c24fe7f193a@gmail.com>"
   },
   {
-    "timestamp": "2026-11-19T08:08:34.932Z",
-    "recipientEmail": "shyam@codecrux.com",
-    "company": "CodeCrux Web Technologies",
-    "role": "React Developer",
+    "timestamp": "2026-12-10T12:19:52.092Z",
+    "recipientEmail": "mythri@spruceinfotech.com",
+    "company": "Spruce Infotech",
+    "role": "Front End Developer (React.js, Node.js, TypeScript, 5+ Years)",
     "status": "SENT",
-    "messageId": "<9d634e62-fa6e-b94a-7ea0-2e4640c5d33d@gmail.com>"
+    "messageId": "<381ad126-5f93-8bb9-da71-e11ea4b46e9e@gmail.com>"
   },
   {
-    "timestamp": "2026-11-19T08:08:42.164Z",
-    "recipientEmail": "buzz@sutrahr.com",
-    "company": "SutraHR",
-    "role": "Frontend Developer",
+    "timestamp": "2026-12-10T12:20:03.206Z",
+    "recipientEmail": "careers@adnbridge.com",
+    "company": "ADNBridge Technologies",
+    "role": "React.js Frontend Developer (4 Years)",
     "status": "SENT",
-    "messageId": "<4fea8109-b491-dd05-e2b8-0ceb126da43e@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:08:49.648Z",
-    "recipientEmail": "abhishek.p@careerchoicesolution.com",
-    "company": "Career Choice Solution",
-    "role": "React Developer",
-    "status": "SENT",
-    "messageId": "<3cadc951-b8d1-c6d9-1b2c-71e29ab4d836@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:08:57.220Z",
-    "recipientEmail": "hrd@careerchoicesolution.com",
-    "company": "Career Choice Solution HRD",
-    "role": "React Developer",
-    "status": "SENT",
-    "messageId": "<699bc304-4de0-fa2d-433c-b7a2da25a740@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:09:04.324Z",
-    "recipientEmail": "info@v3staffing.in",
-    "company": "V3 Staffing Solutions",
-    "role": "Frontend React Developer",
-    "status": "SENT",
-    "messageId": "<dbfa79d7-27c1-2dfa-e81c-6b80f9d5c31c@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:09:12.615Z",
-    "recipientEmail": "info@multirecruit.com",
-    "company": "MultiRecruit Bangalore",
-    "role": "Frontend Developer",
-    "status": "SENT",
-    "messageId": "<259108d6-371a-0882-918a-64223c2cd2bd@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:09:20.542Z",
-    "recipientEmail": "info@huconsolutions.com",
-    "company": "Hucon Solutions",
-    "role": "React Developer",
-    "status": "SENT",
-    "messageId": "<737c1790-68f7-f743-be11-1d1dc3e67059@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:09:29.335Z",
-    "recipientEmail": "careers@growelsoftech.com",
-    "company": "Growel Softech",
-    "role": "React Frontend Developer",
-    "status": "SENT",
-    "messageId": "<1d27bc0c-7f76-dd29-8e2f-e72e5d8869bc@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:09:37.253Z",
-    "recipientEmail": "anslyprojects@gmail.com",
-    "company": "Ansly Tech",
-    "role": "Frontend Developer",
-    "status": "SENT",
-    "messageId": "<9418791e-7b37-ecdf-1590-4e13f8390f84@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:09:46.802Z",
-    "recipientEmail": "hr@zucisystems.com",
-    "company": "Zuci Systems",
-    "role": "React.js Developer",
-    "status": "SENT",
-    "messageId": "<5c0a1cf0-24b3-1b99-0b7c-f00a100e43b4@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:09:54.251Z",
-    "recipientEmail": "info@smarther.co",
-    "company": "Smarther Technologies",
-    "role": "Frontend Developer",
-    "status": "SENT",
-    "messageId": "<487740da-cb1d-846e-8c53-5d0fa97ba631@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:10:02.909Z",
-    "recipientEmail": "hr@dci.in",
-    "company": "Dot Com Infoway",
-    "role": "React.js Developer",
-    "status": "SENT",
-    "messageId": "<b9a916fb-b957-1ce9-9ab3-ff4b88bdda5e@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:10:10.658Z",
-    "recipientEmail": "careers@squareshift.co",
-    "company": "SquareShift Technologies",
-    "role": "Frontend Developer",
-    "status": "SENT",
-    "messageId": "<18275622-4fef-611d-c6f9-6157f4423e47@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:10:19.324Z",
-    "recipientEmail": "talent@agilisium.com",
-    "company": "Agilisium Consulting",
-    "role": "React.js Developer",
-    "status": "SENT",
-    "messageId": "<3245440a-35e6-1057-46ef-ef09fe248cf6@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:10:26.644Z",
-    "recipientEmail": "careers@indium.tech",
-    "company": "Indium Software",
-    "role": "Frontend Developer",
-    "status": "SENT",
-    "messageId": "<0119ffab-b98c-d48c-a585-341bc46ee73f@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:10:34.967Z",
-    "recipientEmail": "career@creatah.com",
-    "company": "Creatah Software",
-    "role": "React.js Developer",
-    "status": "SENT",
-    "messageId": "<c0194529-03ff-f0b5-49d3-a092ab74f2c4@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:10:43.125Z",
-    "recipientEmail": "hr@whyglobalservices.com",
-    "company": "WHY Global Services",
-    "role": "Frontend Developer",
-    "status": "SENT",
-    "messageId": "<dcc2d66c-e8b2-4a6e-2f25-b0f9e5a61c24@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:10:50.143Z",
-    "recipientEmail": "info@psiog.com",
-    "company": "Psiog Digital",
-    "role": "React.js Developer",
-    "status": "SENT",
-    "messageId": "<a668f144-c5ce-338d-9ff5-7c18b717ce57@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:10:58.669Z",
-    "recipientEmail": "contactapac@srmtech.com",
-    "company": "SRM Technologies",
-    "role": "Frontend Developer",
-    "status": "SENT",
-    "messageId": "<3a7b364b-0752-439e-8ec1-98c9715cb6fc@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:11:06.565Z",
-    "recipientEmail": "contactus@innoppl.com",
-    "company": "Innoppl Technologies",
-    "role": "React.js Developer",
-    "status": "SENT",
-    "messageId": "<23f89efa-faa2-d676-f4b9-57182a066b4c@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:11:14.714Z",
-    "recipientEmail": "hi@bsharpcorp.com",
-    "company": "Bsharp Sales Enablers",
-    "role": "Frontend Developer",
-    "status": "SENT",
-    "messageId": "<15c95704-6261-27a4-5d81-c2c8657e9f17@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:11:23.155Z",
-    "recipientEmail": "careers@plintron.com",
-    "company": "Plintron",
-    "role": "React.js Developer",
-    "status": "SENT",
-    "messageId": "<19d5f8d1-e063-1b9e-517c-c00696ed3578@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:11:30.680Z",
-    "recipientEmail": "careers@ivymobility.com",
-    "company": "Ivy Mobility",
-    "role": "Frontend Developer",
-    "status": "SENT",
-    "messageId": "<0745fc37-6f0b-69af-7df4-7995f24d0184@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:11:37.437Z",
-    "recipientEmail": "info@inspacetech.com",
-    "company": "Inspace Technologies",
-    "role": "React.js Developer",
-    "status": "SENT",
-    "messageId": "<9954e5ed-abca-994b-b08c-1f01fabe2859@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:11:45.884Z",
-    "recipientEmail": "info@karyatech.com",
-    "company": "Karya Technologies",
-    "role": "Frontend Developer",
-    "status": "SENT",
-    "messageId": "<f53431a7-8954-4cb1-21a7-4cbf15821e90@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:11:52.842Z",
-    "recipientEmail": "info@tychons.com",
-    "company": "Tychons Solutions",
-    "role": "React.js Developer",
-    "status": "SENT",
-    "messageId": "<387b8ab8-dc11-5c80-918e-4334e570181e@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:11:59.939Z",
-    "recipientEmail": "careers@amtexsystems.com",
-    "company": "Amtex Systems",
-    "role": "Frontend Developer",
-    "status": "SENT",
-    "messageId": "<d05acb6b-83a4-7ec2-d397-5e4c8dd48798@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:12:08.051Z",
-    "recipientEmail": "careers@claysys.com",
-    "company": "ClaySys Technologies",
-    "role": "React.js Developer",
-    "status": "SENT",
-    "messageId": "<16822a39-9c0d-c63c-c1a9-62e0f45573b4@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:12:15.545Z",
-    "recipientEmail": "info@netcon.in",
-    "company": "Netcon Technologies",
-    "role": "Frontend Developer",
-    "status": "SENT",
-    "messageId": "<90e46afd-c5ed-ae2c-581e-e8f54aff39e1@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:12:22.343Z",
-    "recipientEmail": "info@securekloud.com",
-    "company": "SecureKloud Technologies",
-    "role": "React.js Developer",
-    "status": "SENT",
-    "messageId": "<bfed502d-7696-fc31-de68-c64a528f5261@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:12:32.651Z",
-    "recipientEmail": "hr@codoid.com",
-    "company": "Codoid Innovations",
-    "role": "Frontend Developer",
-    "status": "SENT",
-    "messageId": "<36d92c59-f33f-446e-b324-61324bab3c44@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:12:39.886Z",
-    "recipientEmail": "hr@kryptostech.com",
-    "company": "Kryptos Technologies",
-    "role": "React.js Developer",
-    "status": "SENT",
-    "messageId": "<b313d59e-2736-14ac-368d-b66f1653bb92@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:12:47.782Z",
-    "recipientEmail": "career@sparkouttech.com",
-    "company": "Sparkout Tech Solutions",
-    "role": "Frontend Developer",
-    "status": "SENT",
-    "messageId": "<fdaf37ce-43cd-eb90-cf3c-9398bbd7feb1@gmail.com>"
-  },
-  {
-    "timestamp": "2026-11-19T08:12:56.152Z",
-    "recipientEmail": "hr@angleritech.com",
-    "company": "ANGLER Technologies",
-    "role": "React.js Developer",
-    "status": "SENT",
-    "messageId": "<7170fc80-1636-add0-4346-e1b143e054d4@gmail.com>"
+    "messageId": "<bc0469c4-cdfe-bb47-8f30-038d0c128849@gmail.com>"
   }
 ]

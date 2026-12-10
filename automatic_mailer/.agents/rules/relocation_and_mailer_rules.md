@@ -19,7 +19,7 @@
 - Zero emojis (🚀, ⭐, etc.) and zero checkmark symbols (`✓`, `✔`) to maximize email deliverability and avoid spam classification.
 
 ## 4. Experience & Profile Integrity
-- Total Experience: Strictly 4 years of professional full-stack software engineering experience at Young Minds Technology Solutions Pvt. Ltd. (Oct 2022 – Nov 2026).
+- Total Experience: Strictly 4 years of professional full-stack software engineering experience at Young Minds Technology Solutions Pvt. Ltd. (27 Oct 2022 – 31 Oct 2026).
 - Core Stack: React.js, TypeScript, Node.js, Express.js, PostgreSQL, MySQL, MongoDB, SQLite, Electron.js, WebSockets, REST APIs.
 - Key Production Projects:
   1. Offline-First POS & Sync Engine (Electron.js, SQLite, WebSockets) processing 700+ daily transactions across 6 retail outlets.
