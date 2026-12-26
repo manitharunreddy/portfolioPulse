@@ -15,7 +15,8 @@ Below is the complete dictionary of every file in the project, explaining **what
 | :--- | :--- | :--- |
 | [`Job_Applications_Tracker.xlsx`](file:///c:/Users/manit/OneDrive/Desktop/Projects/PortfolioPulse/Job_Applications_Tracker.xlsx) | **Master Excel Application Tracker** | The primary spreadsheet tracking all applied jobs outside the code. Auto-updated every time an email is dispatched. Displays Serial No, Date, Company, Role, Recipient Email, Status (`SENT`), and Gmail `Message ID`. |
 | [`manitharunreddy_resume_full_stack_developer.pdf`](file:///c:/Users/manit/OneDrive/Desktop/Projects/PortfolioPulse/manitharunreddy_resume_full_stack_developer.pdf) | **Official Candidate PDF Resume** | Your single-page, ATS-optimized resume. The mailer automatically verifies and attaches this file to every outreach email. |
-| [`README.md`](file:///c:/Users/manit/OneDrive/Desktop/Projects/PortfolioPulse/README.md) | **Single Master Documentation** | The sole documentation for the entire project, explaining how the pipeline works, all commands, and file roles. |
+| [`README.md`](file:///c:/Users/manit/OneDrive/Desktop/Projects/PortfolioPulse/README.md) | **Master Documentation** | High-level overview of how the pipeline works, project structure, commands, and Mode 1 guide link. |
+| [`README_MODE_1.md`](file:///c:/Users/manit/OneDrive/Desktop/Projects/PortfolioPulse/README_MODE_1.md) | **Mode 1 Guide** | Send queued emails from `pending_manual.json` with 60s pacing and Excel tracking. |
 
 ### `automatic_mailer/` Directory
 | File | What It Is | Why We Use It |
@@ -93,7 +94,7 @@ The engine automatically analyzes the job title and dynamically tailors the pitc
 - **0 Emojis & 0 Checkmarks**: Prevents email provider spam classification.
 - **ASCII Clean Hyphens**: Uses clean `0-5 days` formatting (no unicode character corruption).
 - **Dual MIME Structure**: Sends both semantic HTML and clean plain-text fallback.
-- **Jitter Delays**: Natural 3–5s randomized interval between sends to protect Gmail sender reputation.
+- **1-Minute Pacing Delay:** 60-second (`1m`) interval between consecutive emails to protect Gmail sender reputation (overridable via `--delay <sec>`).
 - **Courtesy Notice**: Includes an opt-out footer so recruiters do not click "Report Spam".
 
 ---
@@ -110,56 +111,11 @@ Whenever you find recruiter posts, copy-paste the text directly into the chat an
 
 ---
 
-## 🎯 Modes & Copy-Paste Prompts
+## 🎯 Active Mode
 
-Copy any prompt below and paste it directly into chat whenever you want to run that mode:
-
-### Mode 1: Unified Browser Sourcing + Walk-In Segregation (LinkedIn & Naukri → `pending_manual.json` + `Hyderabad_Walkins_Tracker.xlsx`)
-*Does both jobs in **one single Chrome pass** across LinkedIn and Naukri: **normal email leads** go into `pending_manual.json` (ready to email), while **Hyderabad walk-in drives (next 7 days)** are segregated out into `Hyderabad_Walkins_Tracker.xlsx` with zero emails sent to walk-ins so you can manually plan attending in person.*
-
-```text
-Open Chrome via the browser agent and do one combined sourcing pass across LinkedIn (hiring posts from past 24h / past week) and Naukri (developer jobs + Hyderabad walk-in filter).
-
-Strict Candidate Filters (Apply to Both):
-- Roles: Full-Stack Developer, Frontend Developer, Backend Developer, React.js Developer, Node.js Developer, MERN Stack Developer, TypeScript / Web / Software Engineer.
-- Experience Match: 2 to 5 years (my experience is 4 years; exclude fresher-only drives, 6+ yrs minimum, Architect, and pure Java / .NET / C# / PHP / mobile-only roles).
-
-Segregate Leads into 2 Buckets (Do NOT mix them):
-
-1. BUCKET A — Email Outreach Leads -> `automatic_mailer/pending_manual.json`
-   - Include ONLY non-walk-in roles with direct HR/recruiter/company email IDs.
-   - Location: Pan-India & Remote EXCEPT Delhi, New Delhi, Noida, Gurgaon/Gurugram, and NCR.
-   - Deduplicate against Job_Applications_Tracker.xlsx, sent_history.json, and pending_auto_sourced.json; keep 1 primary recruiter per company.
-   - Save (`company`, `email`, `role`, `location`, `recruiterName`, `jobLink`, `source`) into `automatic_mailer/pending_manual.json` and run `npm run dry-run:manual`.
-
-2. BUCKET B — Hyderabad Walk-In Drives (Next 7 Days) -> `Hyderabad_Walkins_Tracker.xlsx`
-   - Segregate ALL Hyderabad walk-in drives happening in the next 7 days OUT of the email queue (do NOT put walk-in drives into `pending_manual.json` and do NOT email them).
-   - Location: Hyderabad only (HITEC City, Madhapur, Gachibowli, Kondapur, Financial District, Begumpet, Uppal, etc.).
-   - Collect all attendance details: Drive Date & Day, Reporting Time / Slot, Company Name, Role, Experience & Skills, Full Venue Address & Landmark (plus Google Maps link if shown), HR Contact Name, HR Email / Phone, Pre-Registration Requirement/Link (Direct Walk-in vs Must Register Online), Documents/Items to Carry (printed resumes, govt ID proof, passport photos, laptop if coding test), and Source URL.
-   - Append unique upcoming drives (avoiding duplicates) into `Hyderabad_Walkins_Tracker.xlsx` at project root sorted chronologically by Drive Date.
-
-Do NOT send any emails yet—present both summaries (Bucket A ready-to-email count + Bucket B Hyderabad Walk-In schedule table) and wait for my confirmation.
-```
-
-> **Note for Chrome Connection:** Make sure Google Chrome is open, signed in to LinkedIn & Naukri, and Remote Debugging is enabled at `chrome://inspect/#remote-debugging`.
-
----
-
-### Mode 2: Send Queued Emails (`pending_manual.json` → Gmail + `Job_Applications_Tracker.xlsx`)
-*Dispatches only the non-walk-in email leads staged by Mode 1, clears `pending_manual.json`, and logs every sent mail to `Job_Applications_Tracker.xlsx`.*
-
-```text
-Send all emails currently staged in automatic_mailer/pending_manual.json with my PDF resume attached. Verify each sent lead is removed from pending_manual.json and appended to Job_Applications_Tracker.xlsx and sent_history.json, then show me the final count.
-```
-
----
-
-### Mode 3: Quick Test Email Mode (`dev.manitharunreddy@gmail.com`)
-*Sends a single test application to your secondary email to verify formatting, links, and PDF attachment.*
-
-```text
-Send a test Full-Stack Developer outreach email to dev.manitharunreddy@gmail.com using send_jobs.js and confirm the subject, attachment, and tracker update.
-```
+| Mode | Purpose | Guide File |
+| :--- | :--- | :--- |
+| **Mode 1** | Send queued emails from `pending_manual.json` (`60s` spacing + `Job_Applications_Tracker.xlsx` sync) | [`README_MODE_1.md`](file:///c:/Users/manit/OneDrive/Desktop/Projects/PortfolioPulse/README_MODE_1.md) |
 
 ---
 
@@ -173,3 +129,13 @@ Send a test Full-Stack Developer outreach email to dev.manitharunreddy@gmail.com
 - **GitHub:** [github.com/manitharunreddy](https://github.com/manitharunreddy)
 - **LinkedIn:** [linkedin.com/in/manitharunreddy](https://linkedin.com/in/manitharunreddy)
 - **Attachment:** `manitharunreddy_resume_full_stack_developer.pdf`
+
+
+Execute PortfolioPulse Mode 1 strictly following
+README_MODE_1.md.
+
+Apply every filtering rule independently to each vacancy.
+Expand relevant recruitment posts before classification.
+Report rejection reasons and filtering statistics.
+
+Do not send emails or submit applications.

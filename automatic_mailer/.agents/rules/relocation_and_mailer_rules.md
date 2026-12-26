@@ -31,4 +31,4 @@
 ## 5. Attachments & Deduplication
 - Always attach: `manitharunreddy_resume_full_stack_developer.pdf`.
 - Always check and log every dispatch against `sent_history.json`.
-- Anti-spam jitter pacing: 3–5s randomized pacing in standard mode (45–90s in safe mode).
+- Anti-spam pacing: 60s (1-minute) delay between consecutive emails (overridable via `--delay <sec>`).

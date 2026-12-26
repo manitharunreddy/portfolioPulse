@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "company": "IntoThePro",
+    "email": "hr@intothepro.com",
+    "role": "MERN Stack Developer",
+    "location": "",
+    "recruiterName": "",
+    "jobLink": "https://intothepro.com",
+    "source": "User Added"
+  }
+]

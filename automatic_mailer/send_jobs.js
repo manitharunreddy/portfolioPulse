@@ -77,8 +77,8 @@ const CONFIG = {
   portfolioUrl: "https://manitharunreddy.in",
   githubUrl: "https://github.com/manitharunreddy",
   linkedinUrl: "https://linkedin.com/in/manitharunreddy",
-  baseDelayMs: 3000, // 3s base delay
-  jitterMs: 2000,    // 0-2s random jitter (3-5s total)
+  baseDelayMs: 60000, // 60s (1 minute) delay between emails
+  jitterMs: 0,      // exact 1m spacing by default (override via --delay <sec>)
   previewFile: path.join(__dirname, "preview_emails.json"),
   historyFile: path.join(__dirname, "sent_history.json"),
   resumePdfFile: fs.existsSync(path.join(__dirname, "..", "manitharunreddy_resume_full_stack_developer.pdf"))
@@ -793,6 +793,14 @@ async function main() {
   const isSend = args.includes("--send") || args.includes("-s");
   const isDryRun = args.includes("--dry-run") || args.includes("-d") || args.includes("--preview");
   const force = args.includes("--force") || args.includes("-f");
+  const delayIdx = args.indexOf("--delay");
+  if (delayIdx !== -1 && args[delayIdx + 1]) {
+    const customSec = Number(args[delayIdx + 1]);
+    if (!Number.isNaN(customSec) && customSec >= 0) {
+      CONFIG.baseDelayMs = Math.round(customSec * 1000);
+      CONFIG.jitterMs = 0;
+    }
+  }
 
   // Determine input source
   let entries = [];
